@@ -1,0 +1,86 @@
+// This is your Prisma schema file
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            Int             @id @default(autoincrement())
+  email         String          @unique
+  passwordHash  String          @map("password_hash")
+  name          String
+  createdAt     DateTime        @default(now()) @map("created_at")
+  refreshTokens RefreshToken[]
+  videoProgress VideoProgress[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  tokenHash String   @map("token_hash")
+  expiresAt DateTime @map("expires_at")
+  revoked   Boolean  @default(false)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}
+
+model Subject {
+  id           Int       @id @default(autoincrement())
+  title        String
+  description  String?
+  thumbnailUrl String?   @map("thumbnail_url")
+  orderIndex   Int       @map("order_index") @default(0)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  sections     Section[]
+  videos       Video[]
+
+  @@map("subjects")
+}
+
+model Section {
+  id         Int     @id @default(autoincrement())
+  subjectId  Int     @map("subject_id")
+  title      String
+  orderIndex Int     @map("order_index") @default(0)
+  subject    Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  videos     Video[]
+
+  @@map("sections")
+}
+
+model Video {
+  id              Int             @id @default(autoincrement())
+  sectionId       Int             @map("section_id")
+  subjectId       Int             @map("subject_id")
+  title           String
+  description     String?
+  youtubeUrl      String          @map("youtube_url")
+  durationSeconds Int             @map("duration_seconds") @default(0)
+  orderIndex      Int             @map("order_index") @default(0)
+  createdAt       DateTime        @default(now()) @map("created_at")
+  section         Section         @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  subject         Subject         @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  videoProgress   VideoProgress[]
+
+  @@map("videos")
+}
+
+model VideoProgress {
+  id                  Int      @id @default(autoincrement())
+  userId              Int      @map("user_id")
+  videoId             Int      @map("video_id")
+  lastPositionSeconds Float    @map("last_position_seconds") @default(0)
+  isCompleted         Boolean  @map("is_completed") @default(false)
+  updatedAt           DateTime @updatedAt @map("updated_at")
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  video               Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, videoId])
+  @@map("video_progress")
+}
