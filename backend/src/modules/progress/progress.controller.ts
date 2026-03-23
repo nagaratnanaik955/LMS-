@@ -3,8 +3,8 @@ import * as progressService from './progress.service';
 
 export async function postVideoProgress(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const videoId = parseInt(req.params.videoId, 10);
-    const userId = (req as any).user!.id;
+    const videoId = parseInt(req.params.videoId as string, 10);
+    const userId = req.user!.id;
     const parsed = progressService.updateProgressSchema.parse(req.body);
     const result = await progressService.updateProgress(userId, videoId, parsed);
     res.json(result);
@@ -15,8 +15,8 @@ export async function postVideoProgress(req: Request, res: Response, next: NextF
 
 export async function getVideoProgress(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const videoId = parseInt(req.params.videoId, 10);
-    const userId = (req as any).user!.id;
+    const videoId = parseInt(req.params.videoId as string, 10);
+    const userId = req.user!.id;
     const progress = await progressService.getVideoProgress(userId, videoId);
     res.json(progress ?? { lastPositionSeconds: 0, isCompleted: false });
   } catch (err) {
@@ -26,8 +26,8 @@ export async function getVideoProgress(req: Request, res: Response, next: NextFu
 
 export async function getSubjectProgress(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const subjectId = parseInt(req.params.subjectId, 10);
-    const userId = (req as any).user!.id;
+    const subjectId = parseInt(req.params.subjectId as string, 10);
+    const userId = req.user!.id;
     const progress = await progressService.getSubjectProgress(userId, subjectId);
     res.json(progress);
   } catch (err) {

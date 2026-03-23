@@ -28,7 +28,7 @@ export async function login(req: Request, res: Response, next: NextFunction): Pr
 export async function refresh(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const token = req.cookies?.refreshToken;
-    if (!(req as any).user) {
+    if (!req.user) {
       res.status(401).json({ error: 'No refresh token' });
       return;
     }
@@ -43,8 +43,8 @@ export async function refresh(req: Request, res: Response, next: NextFunction): 
 export async function logout(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const token = req.cookies?.refreshToken;
-    if (token && (req as any).user) {
-      await authService.logoutUser((req as any).user.id, token);
+    if (token && req.user) {
+      await authService.logoutUser(req.user.id, token);
     }
     res.clearCookie('refreshToken');
     res.json({ message: 'Logged out' });
@@ -54,5 +54,5 @@ export async function logout(req: Request, res: Response, next: NextFunction): P
 }
 
 export async function me(req: Request, res: Response): Promise<void> {
-  res.json({ user: (req as any).user });
+  res.json({ user: req.user });
 }

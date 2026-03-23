@@ -11,7 +11,7 @@ export function authMiddleware(req: Request, res: Response, next: NextFunction):
   const token = authHeader.split(' ')[1];
   try {
     const payload = verifyAccessToken(token);
-    (req as any).user = { id: payload.userId, email: payload.email };
+    req.user = { id: payload.userId, email: payload.email };
     next();
   } catch {
     res.status(401).json({ error: 'Invalid or expired token' });

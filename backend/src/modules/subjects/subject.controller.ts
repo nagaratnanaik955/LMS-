@@ -12,8 +12,8 @@ export async function getSubjects(req: Request, res: Response, next: NextFunctio
 
 export async function getSubjectTree(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const subjectId = parseInt(req.params.id, 10);
-    const userId = (req as any).user!.id;
+    const subjectId = parseInt(req.params.id as string, 10);
+    const userId = req.user!.id;
     const tree = await subjectService.getSubjectTree(subjectId, userId);
     res.json(tree);
   } catch (err) {

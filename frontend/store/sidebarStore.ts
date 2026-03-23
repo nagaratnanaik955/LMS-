@@ -31,7 +31,7 @@ interface SidebarState {
   tree: VideoTree | null;
   loading: boolean;
   error: string | null;
-  fetchTree: (subjectId: number) => Promise<void>;
+  fetchTree: (subjectId: number | string) => Promise<void>;
   markVideoCompleted: (videoId: number) => void;
 }
 
@@ -39,10 +39,10 @@ export const useSidebarStore = create<SidebarState>((set, get) => ({
   tree: null,
   loading: false,
   error: null,
-  fetchTree: async (subjectId: number) => {
+  fetchTree: async (subjectId: number | string) => {
     set({ loading: true, error: null });
 
-    if (isNaN(subjectId)) {
+    if (isNaN(subjectId as any)) {
       setTimeout(() => {
         let displayTitle = 'Mocked Course Content';
         if (typeof subjectId === 'string') {
