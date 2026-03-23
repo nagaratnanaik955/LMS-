@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
-import { SectionTree, VideoItem } from '../../../store/sidebarStore';
+import { SectionTree, VideoItem } from '../../store/sidebarStore';
 
 export function SectionItem({
   section,
@@ -8,7 +8,7 @@ export function SectionItem({
   currentVideoId,
 }: {
   section: SectionTree;
-  subjectId: number;
+  subjectId: number | string;
   currentVideoId: number | null;
 }) {
   const [isOpen, setIsOpen] = useState(true);
@@ -52,7 +52,7 @@ function VideoLink({
   isActive,
 }: {
   video: VideoItem;
-  subjectId: number;
+  subjectId: number | string;
   isActive: boolean;
 }) {
   const formatDuration = (secs: number) => {

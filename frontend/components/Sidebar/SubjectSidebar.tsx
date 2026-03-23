@@ -3,7 +3,7 @@ import { useSidebarStore } from '../../store/sidebarStore';
 import { useVideoStore } from '../../store/videoStore';
 import { SectionItem } from './SectionItem';
 
-export function SubjectSidebar({ subjectId }: { subjectId: number }) {
+export function SubjectSidebar({ subjectId }: { subjectId: number | string }) {
   const { tree, loading, error } = useSidebarStore();
   const { currentVideoId } = useVideoStore();
 

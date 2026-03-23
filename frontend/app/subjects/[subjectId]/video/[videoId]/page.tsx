@@ -10,6 +10,7 @@ import { VideoMeta } from '../../../../../components/Video/VideoMeta';
 import { VideoProgressBar } from '../../../../../components/Video/VideoProgressBar';
 import { Spinner } from '../../../../../components/common/Spinner';
 import { Alert } from '../../../../../components/common/Alert';
+import { Button } from '../../../../../components/common/Button';
 
 interface VideoData {
   id: number;

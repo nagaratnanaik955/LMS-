@@ -5,7 +5,7 @@ import { Button } from '../common/Button';
 interface VideoMetaProps {
   title: string;
   description: string;
-  subjectId: number;
+  subjectId: number | string;
   prevVideoId: number | null;
   nextVideoId: number | null;
   isCompleted: boolean;

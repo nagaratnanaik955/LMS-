@@ -3,14 +3,14 @@ import { create } from 'zustand';
 
 interface VideoState {
   currentVideoId: number | null;
-  subjectId: number | null;
+  subjectId: number | string | null;
   currentTime: number;
   duration: number;
   isPlaying: boolean;
   isCompleted: boolean;
   nextVideoId: number | null;
   prevVideoId: number | null;
-  setVideo: (videoId: number, subjectId: number) => void;
+  setVideo: (videoId: number, subjectId: number | string) => void;
   setCurrentTime: (t: number) => void;
   setDuration: (d: number) => void;
   setPlaying: (p: boolean) => void;
